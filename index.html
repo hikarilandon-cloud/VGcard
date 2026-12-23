@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vanguard New Post Card Maker</title>
+    <link rel="stylesheet" href="VanguardNewPost.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap">
+</head>
+<body>
+
+    <h1>Vanguard Card Preview Custom Maker</h1>
+
+    <div class="editor-container">
+        <!-- Panel Nhập Liệu (Left) -->
+        <div class="input-panel">
+            <div class="form-group">
+                <label for="input-card-name">Tên Lá Bài (Card Name)</label>
+                <input type="text" id="input-card-name" placeholder="Ví dụ: Quiet Scientist" value="Quiet Scientist">
+            </div>
+
+            <div class="form-group">
+                <label for="input-nation">Nation (Thay đổi màu sắc trang trí)</label>
+                <select id="input-nation">
+                    <option value="Brandt Gate">Brandt Gate (Cyan/Blue)</option>
+                    <option value="Stoicheia">Stoicheia (Green)</option>
+                    <option value="Dragon Empire">Dragon Empire (Red)</option>
+                    <option value="Keter Sanctuary">Keter Sanctuary (Gold/Yellow)</option>
+                    <option value="Dark States">Dark States (Purple/Dark)</option>
+                    <option value="Lyrical Monasterio">Lyrical Monasterio (Pink)</option>
+                    <option value="Collab">Nation Ngoài Lề (Blue)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="input-card-type">Loại Lá Bài (Card Type)</label>
+                <select id="input-card-type">
+                    <option value="nu">Normal Unit (nu)</option>
+                    <option value="tk">Trigger / Token (tk)</option>
+                    <option value="nudsr">DSR Card (nudsr)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="input-image-layout">Bố cục ảnh (Image Layout)</label>
+                <select id="input-image-layout">
+                    <option value="vertical">Dọc</option>
+                    <option value="horizontal">Ngang</option>
+                </select>
+            </div>
+
+            <div class="form-group" style="flex-direction: row; align-items: center; gap: 8px;">
+                <input type="checkbox" id="input-is-sp" style="width: 18px; height: 18px; cursor: pointer;">
+                <label for="input-is-sp" style="cursor: pointer; margin-top: 2px;">Phiên bản SP (Đặc biệt)</label>
+            </div>
+
+            <div class="form-group">
+                <label for="input-subtext">Thông Tin Phụ (Nation / Clan / Race)</label>
+                <input type="text" id="input-subtext" placeholder="Ví dụ: Brandt Gate / Cyberoid / Scholar // Flavour" value="Brandt Gate / Cyberoid / Scholar">
+            </div>
+
+            <div class="form-group">
+                <label for="input-card-image">Ảnh Lá Bài (Card Art)</label>
+                <div class="image-upload-box" onclick="document.getElementById('input-card-image').click()">
+                    <span>Nhấp hoặc kéo thả ảnh vào đây</span>
+                    <input type="file" id="input-card-image" accept="image/*" style="display: none;">
+                </div> 
+            </div>
+
+            <div class="form-group">
+                <label for="input-bg-image">Ảnh Nền (Background)</label>
+                <div class="image-upload-box" onclick="document.getElementById('input-bg-image').click()">
+                    <span>Nhấp hoặc kéo thả ảnh nền vào đây</span>
+                    <input type="file" id="input-bg-image" accept="image/*" style="display: none;">
+                </div> 
+            </div>
+
+            <!-- Thanh trượt điều chỉnh tỉ lệ Zoom ảnh lá bài -->
+            <div class="form-group">
+                <label for="input-card-scale">Kích cỡ ảnh lá bài</label>
+                <div class="scale-slider-container">
+                    <input type="range" id="input-card-scale" min="0.5" max="3.0" step="0.05" value="1.0">
+                    <span class="scale-label" id="scale-value">100%</span>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="input-preview-font-size">Cỡ chữ khung xem trước</label>
+                <div class="scale-slider-container">
+                    <input type="range" id="input-preview-font-size" min="9" max="18" step="1" value="13">
+                    <span class="scale-label" id="preview-font-size-value">13px</span>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="input-title-scale">Cỡ chữ tên + thông tin phụ</label>
+                <div class="scale-slider-container">
+                    <input type="range" id="input-title-scale" min="0.7" max="1.3" step="0.05" value="0.8">
+                    <span class="scale-label" id="title-scale-value">80%</span>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <button type="button" id="export-png" class="export-button">Export PNG</button>
+            </div>
+
+            <!-- Panel Quản Lý Keyword (Custom Keywords) -->
+            <div class="keyword-manager-panel" id="kw-manager-panel">
+                <button type="button" class="collapsible-btn" id="toggle-keyword-mgr">Quản Lý Keyword Custom</button>
+                <div class="keyword-mgr-content" id="keyword-mgr-content" style="display: none;">
+                    <div class="keyword-form">
+                        <div class="form-group-sub">
+                            <label for="kw-input-name">Tên Keyword</label>
+                            <input type="text" id="kw-input-name" placeholder="Ví dụ: MySkill">
+                        </div>
+                        <div class="form-group-sub">
+                            <label for="kw-input-image">Ảnh Icon (Upload)</label>
+                            <input type="file" id="kw-input-image" accept="image/*">
+                        </div>
+                        <div class="form-group-sub">
+                            <label for="kw-input-class">Phân Loại Icon (Class CSS)</label>
+                            <select id="kw-input-class">
+                                <option value="image-wrapper Iskill">Iskill (AUTO / ACT / 1-Turn...)</option>
+                                <option value="image-wrapper skill">skill (Stand / Rest / Crit...)</option>
+                                <option value="image-wrapper revol">revol (Revoldress / US...)</option>
+                                <option value="image-wrapper sskill">sskill (Overdress...)</option>
+                                <option value="image-wrapper divine">divine (Divine Skill...)</option>
+                                <option value="image-wrapper mskill">mskill (Regalis / Mate...)</option>
+                                <option value="image-wrapper strideSkill">strideSkill (Stride EN)</option>
+                                <option value="image-wrapper circle">circle (VC / RC / GC)</option>
+                                <option value="image-wrapper cost">cost (COST)</option>
+                            </select>
+                        </div>
+                        <div class="form-group-sub check-row">
+                            <input type="checkbox" id="kw-input-suffix" style="cursor: pointer; width: 16px; height: 16px;">
+                            <label for="kw-input-suffix" style="cursor: pointer; font-size: 12px; margin-top: 1px;">Dùng Suffix SP (SP Icon)</label>
+                        </div>
+                        <button type="button" id="kw-add-btn" class="sub-btn" style="width: 100%; margin-top: 8px;">Thêm Keyword Mới</button>
+                    </div>
+
+                    <div class="kw-list-container">
+                        <label style="font-size: 12px; font-weight: bold; margin-bottom: 6px; display: block;">Keywords Custom Hiện Tại:</label>
+                        <div class="kw-list" id="custom-kw-list">
+                            <!-- Populated dynamically via JS -->
+                        </div>
+                    </div>
+                    
+                    <button type="button" id="kw-export-btn" class="sub-btn secondary-btn" style="width: 100%;">Tải Xuất keywords.json Mới</button>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="input-effect">Hiệu Ứng Lá Bài (Effect Text)</label>
+                <textarea id="input-effect" placeholder="Sử dụng mã ký hiệu, ví dụ: [AUTO](VC): COST[CB(1)]..."></textarea>
+            </div>
+        </div>
+
+        <!-- Panel Xem Trước (Right) -->
+        <div class="preview-panel">
+            <div class="card-sheet" id="card-sheet-preview">
+                <img src="img/NEW CARD !!.png" alt="New Card" class="sheet-title-banner">
+                <!-- Khung Lá Bài (Trái) -->
+                <div class="card-image-frame" id="card-art-frame">
+                    <canvas id="card-art-canvas" class="card-image-canvas"></canvas>
+                </div>
+
+                <!-- Khung Thông Tin (Phải) -->
+                <div class="sheet-white-board" aria-hidden="true"></div>
+                <div class="sheet-nation-icon" id="sheet-nation-icon" aria-hidden="true"></div>
+                <div class="info-sheet-container">
+                    <svg class="card-name-svg" id="card-name-svg" viewBox="0 0 1000 120" preserveAspectRatio="xMidYMid meet" aria-label="Card name">
+                        <text class="card-name-text card-name-outer" x="50%" y="50%" dominant-baseline="middle" text-anchor="middle">Quiet Scientist</text>
+                        <text class="card-name-text card-name-inner" x="50%" y="50%" dominant-baseline="middle" text-anchor="middle">Quiet Scientist</text>
+                        <text class="card-name-text card-name-fill" x="50%" y="50%" dominant-baseline="middle" text-anchor="middle">Quiet Scientist</text>
+                    </svg>
+                    <div class="card-subtext-block">
+                        <div class="card-subtext-display" id="card-subtext-display">Brandt Gate / Cyberoid / Scholar</div>
+                        <div class="card-flavor-display" id="card-flavor-display"></div>
+                    </div>
+                    <div class="card-effects-display" id="card-effects-display">Hiệu ứng lá bài sẽ được render tại đây...</div>
+                </div>
+
+                <!-- Logo Tròn Góc Trên Bên Phải -->
+                <img src="img/Logo.png" alt="Logo" class="sheet-logo">
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/fabric@5.3.0/dist/fabric.min.js"></script>
+    <script src="js/dom.js"></script>
+    <script src="js/themes.js"></script>
+    <script src="js/image-controls.js"></script>
+    <script src="js/effects-parser.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

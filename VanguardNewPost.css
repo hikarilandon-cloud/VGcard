@@ -1,0 +1,673 @@
+/* VanguardNewPost.css - Bố cục & Phong cách giao diện */
+:root {
+    --bg-color: #0f172a;
+    --panel-bg: #1e293b;
+    --border-color: #334155;
+    --text-color: #f8fafc;
+    --accent-color: #ff6b35;
+    --accent-glow: rgba(255, 107, 53, 0.4);
+    
+    /* Màu sắc mặc định cho các Nation */
+    --nation-accent: #00d4ff;
+    --nation-solid: #003b99;
+    --nation-gradient-1: #090979;
+    --nation-gradient-2: #020024;
+    --nation-frame-color: #5a4de6;
+}
+
+@font-face {
+    font-family: "optimaB";
+    src: url("../www.vg-iyako.me/fonts/ForCardMakerOnly-New.ttf");
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "optima";
+    src: url("../www.vg-iyako.me/fonts/OPTIMA.TTF");
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "fcm";
+    src: url("../www.vg-iyako.me/fonts/FC%20Minimal.ttf");
+    font-display: swap;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: #151515;
+    color: var(--text-color);
+    padding: 20px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+h1 {
+    font-size: 24px;
+    margin-bottom: 20px;
+    text-align: center;
+    background: linear-gradient(to right, #ffaa40, #9c40ff, #ffaa40);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 800;
+}
+
+/* Khung chứa giao diện chính */
+.editor-container {
+    display: flex;
+    flex-direction: row;
+    gap: 24px;
+    width: 100%;
+    max-width: 1300px;
+    background-color: var(--panel-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+}
+
+/* Panel nhập liệu bên trái */
+.input-panel {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-width: 450px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #94a3b8;
+}
+
+input[type="text"], select, textarea {
+    width: 100%;
+    background-color: #0f172a;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 10px 14px;
+    color: var(--text-color);
+    font-size: 14px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input[type="text"]:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+/* Vùng tải ảnh */
+.image-upload-box {
+    border: 2px dashed var(--border-color);
+    border-radius: 8px;
+    padding: 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.2s;
+}
+
+.image-upload-box:hover {
+    border-color: var(--accent-color);
+}
+
+/* Thanh trượt điều chỉnh zoom */
+.scale-slider-container {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+input[type="range"] {
+    flex: 1;
+    accent-color: var(--accent-color);
+    cursor: pointer;
+}
+
+.scale-label {
+    font-size: 12px;
+    font-weight: bold;
+    min-width: 45px;
+    text-align: right;
+}
+
+.export-button {
+    width: 100%;
+    background: var(--accent-color);
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.1s ease, box-shadow 0.2s ease;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25);
+}
+
+.export-button:hover {
+    transform: translateY(-1px);
+}
+
+.export-button:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+/* Panel xem trước bên phải */
+.preview-panel {
+    flex: 1.5;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: #111111;
+    border-radius: 12px;
+    padding: 20px;
+    border: 1px solid #2a2a2a;
+}
+
+/* --- Khung Thẻ Bài (Card Post Preview) mô phỏng chính xác PTS --- */
+.card-sheet {
+    position: relative;
+    width: 760px;
+    height: 420px;
+    --preview-font-size: 13px;
+    --title-scale: 1;
+    /* Sử dụng hình nền chính BackgrounDefaut.png cung cấp bởi người dùng */
+    background-image: url('img/BackgrounDefaut.png');
+    background-size: cover;
+    background-position: center;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 2px solid #2a2a2a;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+    display: block;
+    padding: 0;
+    user-select: none;
+}
+
+/* Banner "NEW CARD !!" ở giữa phía trên */
+.sheet-title-banner {
+    position: absolute;
+    top: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    height: 30px;
+    width: auto;
+    z-index: 4;
+    pointer-events: none;
+}
+
+/* Logo tròn ở góc trên bên phải */
+.sheet-logo {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 44px;
+    height: 44px;
+    object-fit: contain;
+    z-index: 3;
+}
+
+/* Khung lá bài bên trái */
+.card-image-frame {
+    position: absolute;
+    left: 34px;
+    top: 62px;
+    width: 207px;
+    height: 302px;
+    background-color: #ffffff;
+    border: 3px solid var(--nation-frame-color);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.4), inseat 0 0 0 2px #ffffff;
+    z-index: 4;
+    cursor: grab;
+    touch-action: none;
+}
+
+/* Bố cục ảnh ngang: giữ nguyên chiều ngang, giảm chiều cao */
+.card-image-frame.image-layout-horizontal {
+    height: 160px;
+}
+
+/* Canvas ảnh lá bài */
+.card-image-canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+    cursor: grab;
+}
+
+/* Khung thông tin bên phải (Sử dụng bảng trắng BangTrang.png) */
+.sheet-white-board {
+    position: absolute;
+    inset: 20px 18px 20px 20px;
+    background-image: url('img/BangTrang.png');
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    border-radius: 12px;
+    z-index: 1;
+}
+
+.sheet-nation-icon {
+    position: absolute;
+    right: 26px;
+    bottom: 24px;
+    width: 62px;
+    height: 62px;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+    z-index: 3;
+    pointer-events: none;
+    display: none;
+}
+
+.info-sheet-container {
+    position: absolute;
+    inset: 32px 18px 18px 1px;
+    padding: 30px 24px 20px 270px;
+    display: flex;
+    flex-direction: column;
+    color: #000000;
+    z-index: 2;
+    font-size: var(--preview-font-size);
+}
+
+/* Tên lá bài - SVG stroke mượt */
+.card-name-svg {
+    width: 100%;
+    height: calc(50px * var(--title-scale));
+    margin-bottom: 1px;
+    overflow: visible;
+}
+
+.card-name-text {
+    font-family: "Montserrat", sans-serif;
+    font-weight: 800;
+    font-size: calc(64px * var(--title-scale));
+    paint-order: stroke fill;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+}
+
+.card-name-outer {
+    fill: none;
+    stroke: #000000;
+    stroke-width: calc(5px * var(--title-scale));
+}
+
+.card-name-inner {
+    fill: none;
+    stroke: #ffffff;
+    stroke-width: calc(3px * var(--title-scale));
+}
+
+.card-name-fill {
+    fill: #000000;
+}
+
+/* Dòng text phụ dưới tên */
+.card-subtext-display {
+    font-family: "Montserrat", sans-serif;
+    font-size: calc(19pt * var(--title-scale) * 0.4);
+    font-weight: 800;
+    text-align: center;
+    color: #000000;
+    text-shadow:
+        calc(1px * var(--title-scale)) 0 0 #ffffff,
+        calc(-1px * var(--title-scale)) 0 0 #ffffff,
+        0 calc(1px * var(--title-scale)) 0 #ffffff,
+        0 calc(-1px * var(--title-scale)) 0 #ffffff,
+        calc(0.8px * var(--title-scale)) calc(0.8px * var(--title-scale)) 0 #ffffff,
+        calc(-0.8px * var(--title-scale)) calc(0.8px * var(--title-scale)) 0 #ffffff,
+        calc(0.8px * var(--title-scale)) calc(-0.8px * var(--title-scale)) 0 #ffffff,
+        calc(-0.8px * var(--title-scale)) calc(-0.8px * var(--title-scale)) 0 #ffffff,
+        calc(2.1px * var(--title-scale)) 0 0 #000000,
+        calc(-2.1px * var(--title-scale)) 0 0 #000000,
+        0 calc(2.1px * var(--title-scale)) 0 #000000,
+        0 calc(-2.1px * var(--title-scale)) 0 #000000,
+        calc(1.5px * var(--title-scale)) calc(1.5px * var(--title-scale)) 0 #000000,
+        calc(-1.5px * var(--title-scale)) calc(1.5px * var(--title-scale)) 0 #000000,
+        calc(1.5px * var(--title-scale)) calc(-1.5px * var(--title-scale)) 0 #000000,
+        calc(-1.5px * var(--title-scale)) calc(-1.5px * var(--title-scale)) 0 #000000;
+    letter-spacing: 0.5px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.card-subtext-block {
+    border-bottom: 1px solid #cccccc;
+    padding-bottom: 6px;
+    margin-bottom: 8px;
+    text-align: center;
+}
+
+.card-flavor-display {
+    font-family: "Montserrat", sans-serif;
+    font-size: calc(19pt * var(--title-scale) * 0.32);
+    font-style: italic;
+    color: #000000;
+    margin-top: 2px;
+    line-height: 1.1;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+/* Khung hiển thị hiệu ứng */
+.card-effects-display {
+    flex: 1;
+    font-size: 1em;
+    font-family: "optimaB", "optima", "Times New Roman", serif;
+    line-height: 1.22;
+    overflow-y: auto;
+    white-space: pre-wrap;
+    padding-top: 2px;
+    padding-right: 4px;
+}
+
+/* --- ĐỊNH DẠNG CÁC KÝ HIỆU HÌNH ẢNH TRÊN LÁ BÀI --- */
+.image-wrapper {
+    display: inline-block;
+    vertical-align: middle;
+}
+
+img.image-wrapper,
+img.brack,
+img.value {
+    width: auto;
+    height: auto;
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+}
+
+.image-wrapper.Iskill, 
+.image-wrapper.skill, 
+.image-wrapper.mskill,
+.image-wrapper.revol,
+.image-wrapper.sskill,
+.image-wrapper.divine,
+.image-wrapper.xoskill,
+.image-wrapper.bskill {
+    height: 17px;
+    max-height: 17px;
+    object-fit: contain;
+    margin: -3px 2px 0 2px;
+}
+
+.image-wrapper.strideSkill {
+    height: 19px;
+    max-height: 19px;
+    object-fit: contain;
+    margin: -3px 2px 0 2px;
+}
+
+.image-wrapper.circle {
+    height: 17px;
+    max-height: 17px;
+    object-fit: contain;
+    margin: -3px 2px 0 2px;
+}
+
+.image-wrapper.cost {
+    height: 16px;
+    max-height: 16px;
+    object-fit: contain;
+    margin: -2px 2px 0 2px;
+}
+
+.image-wrapper.legion {
+    height: 17px;
+    max-height: 17px;
+    object-fit: contain;
+    margin: -3px 2px 0 2px;
+}
+
+/* Dấu ngoặc tròn đồ họa LSB & RSB */
+.brack {
+    height: 18px;
+    max-height: 18px;
+    margin: 0;
+    vertical-align: middle;
+    display: inline-block;
+}
+
+/* Icon Power, Shield, Critical */
+.value {
+    height: 18px;
+    max-height: 18px;
+    margin: 0 1px;
+    vertical-align: middle;
+    display: inline-block;
+}
+
+/* Mau do trong tag */
+.text-red-500 {
+    color: #ff0000 !important;
+    font-weight: bold !important;
+}
+
+/* Ký tự bọc từ khóa dạng <...> */
+.quitt {
+    color: #4f46e5;
+    font-family: "fcm", "optima", serif;
+    font-size: 1.22em;
+    font-weight: 400;
+}
+
+/* Text nhắc nhở /i ... i/ */
+.italic.reminder {
+    font-style: italic;
+    color: #555555;
+    font-family: "optima", "Times New Roman", serif;
+    font-size: 1.08em;
+}
+
+/* Gạch chân nét liền _* ... *_ */
+.image-wrapper.under-line {
+    border-bottom: 1.5px solid #000000;
+    display: inline;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .editor-container {
+        flex-direction: column;
+    }
+    .input-panel {
+        max-width: 100%;
+    }
+}
+
+/* CSS cho Keyword Manager */
+.keyword-manager-panel {
+    background-color: #0f172a;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 4px;
+}
+
+.collapsible-btn {
+    width: 100%;
+    background-color: #1e293b;
+    color: var(--text-color);
+    border: none;
+    padding: 12px 14px;
+    font-size: 14px;
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background-color 0.2s;
+}
+
+.collapsible-btn:hover {
+    background-color: #334155;
+}
+
+.collapsible-btn::after {
+    content: '▼';
+    font-size: 10px;
+    color: #94a3b8;
+}
+
+.keyword-manager-panel.active .collapsible-btn::after {
+    content: '▲';
+}
+
+.keyword-mgr-content {
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    border-top: 1px solid var(--border-color);
+}
+
+.form-group-sub {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-bottom: 8px;
+}
+
+.form-group-sub label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #94a3b8;
+}
+
+.form-group-sub input[type="text"], .form-group-sub select {
+    background-color: #090d16;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 8px 12px;
+    color: var(--text-color);
+    font-size: 13px;
+}
+
+.form-group-sub.check-row {
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    margin-top: 4px;
+}
+
+.form-group-sub input[type="file"] {
+    background-color: #090d16;
+    border: 1px dashed var(--border-color);
+    border-radius: 6px;
+    padding: 8px;
+    color: #94a3b8;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.sub-btn {
+    background: var(--accent-color);
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+.sub-btn:hover {
+    background: #e0531f;
+}
+
+.sub-btn:active {
+    transform: scale(0.98);
+}
+
+.sub-btn.secondary-btn {
+    background: #3b82f6;
+    margin-top: 8px;
+}
+
+.sub-btn.secondary-btn:hover {
+    background: #2563eb;
+}
+
+.kw-list-container {
+    margin-top: 8px;
+    border-top: 1px solid var(--border-color);
+    padding-top: 10px;
+}
+
+.kw-list {
+    max-height: 150px;
+    overflow-y: auto;
+    background-color: #090d16;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.kw-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #1e293b;
+    padding: 6px 10px;
+    border-radius: 4px;
+    font-size: 12px;
+}
+
+.kw-item-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.kw-item-img {
+    height: 16px;
+    max-height: 16px;
+    object-fit: contain;
+}
+
+.kw-item-del-btn {
+    background: none;
+    border: none;
+    color: #ef4444;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 16px;
+    padding: 0 4px;
+    line-height: 1;
+}
+
+.kw-item-del-btn:hover {
+    color: #f87171;
+}

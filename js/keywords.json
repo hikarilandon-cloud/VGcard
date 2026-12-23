@@ -1,0 +1,182 @@
+{
+  "AUTO": {
+    "img": "AUTO",
+    "alt": "AUTO",
+    "class": "image-wrapper Iskill",
+    "useSuffix": true
+  },
+  "ACT": {
+    "img": "ACT",
+    "alt": "ACT",
+    "class": "image-wrapper Iskill",
+    "useSuffix": true
+  },
+  "CONT": {
+    "img": "CONT",
+    "alt": "CONT",
+    "class": "image-wrapper Iskill",
+    "useSuffix": true
+  },
+  "Stand": {
+    "img": "Stand Icon",
+    "alt": "Stand",
+    "class": "image-wrapper skill",
+    "useSuffix": true
+  },
+  "Rest": {
+    "img": "Rest Icon",
+    "alt": "Rest",
+    "class": "image-wrapper skill",
+    "useSuffix": true
+  },
+  "1/Turn": {
+    "img": "1 per turn",
+    "alt": "1/Turn",
+    "class": "image-wrapper Iskill",
+    "useSuffix": true
+  },
+  "1/Fight": {
+    "img": "1 per fight",
+    "alt": "1/Fight",
+    "class": "image-wrapper Iskill",
+    "useSuffix": true
+  },
+  "Critical Trigger": {
+    "img": "Trigger Crit mini icon",
+    "alt": "Crit",
+    "class": "image-wrapper skill",
+    "useSuffix": false
+  },
+  "Draw Trigger": {
+    "img": "Trigger Draw mini icon",
+    "alt": "Draw",
+    "class": "image-wrapper skill",
+    "useSuffix": false
+  },
+  "Heal Trigger": {
+    "img": "Trigger Heal mini icon",
+    "alt": "Heal",
+    "class": "image-wrapper skill",
+    "useSuffix": false
+  },
+  "Front Trigger": {
+    "img": "Trigger Front mini icon-29",
+    "alt": "Front",
+    "class": "image-wrapper skill",
+    "useSuffix": false
+  },
+  "Over Trigger": {
+    "img": "Trigger Over mini icon",
+    "alt": "Over",
+    "class": "image-wrapper skill",
+    "useSuffix": false
+  },
+  "Regalis Piece": {
+    "img": "Regalis Piece Icon",
+    "alt": "Regalis",
+    "class": "image-wrapper mskill",
+    "useSuffix": false
+  },
+  "Revoldress": {
+    "img": "RevolDress Icon",
+    "alt": "Revoldress",
+    "class": "image-wrapper revol",
+    "useSuffix": false
+  },
+  "Unique Skill": {
+    "img": "US",
+    "alt": "US",
+    "class": "image-wrapper revol",
+    "useSuffix": false
+  },
+  "Ace Unit": {
+    "img": "AceU",
+    "alt": "AceU",
+    "class": "image-wrapper revol",
+    "useSuffix": false
+  },
+  "Overdress": {
+    "img": "o-Dress icon EN",
+    "alt": "Overdress",
+    "class": "image-wrapper sskill",
+    "useSuffix": false
+  },
+  "Divine Skill": {
+    "img": "Divine",
+    "alt": "Divine",
+    "class": "image-wrapper divine",
+    "useSuffix": false
+  },
+  "Mate Unit": {
+    "img": "MateUnit",
+    "alt": "Mate",
+    "class": "image-wrapper mskill",
+    "useSuffix": false
+  },
+  "Ultimate Stride": {
+    "img": "ultimatestride",
+    "alt": "Ultimate Stride",
+    "class": "image-wrapper mskill",
+    "useSuffix": false
+  },
+  "[Stride]": {
+    "img": "Stride EN",
+    "alt": "Stride",
+    "class": "image-wrapper strideSkill",
+    "useSuffix": false
+  },
+  "G Guard": {
+    "img": "gguard",
+    "alt": "G Guard",
+    "class": "image-wrapper mskill",
+    "useSuffix": false
+  },
+  "Xodress": {
+    "img": "xodress",
+    "alt": "Xodress",
+    "class": "image-wrapper xoskill",
+    "useSuffix": false
+  },
+  "Glitter": {
+    "img": "glitter",
+    "alt": "Glitter",
+    "class": "image-wrapper mskill",
+    "useSuffix": false
+  },
+  "Unisondress": {
+    "img": "Unison",
+    "alt": "Unison",
+    "class": "image-wrapper bskill",
+    "useSuffix": false
+  },
+  "Dressboost": {
+    "img": "dressboost",
+    "alt": "Dressboost",
+    "class": "image-wrapper sskill",
+    "useSuffix": false
+  },
+  "VC": {
+    "img": "VC",
+    "alt": "VC",
+    "class": "image-wrapper circle",
+    "useSuffix": true
+  },
+  "RC": {
+    "img": "RC",
+    "alt": "RC",
+    "class": "image-wrapper circle",
+    "useSuffix": true
+  },
+  "GC": {
+    "img": "GC",
+    "alt": "GC",
+    "class": "image-wrapper circle",
+    "useSuffix": true
+  },
+  "COST": {
+    "img": "COST",
+    "alt": "COST",
+    "class": "image-wrapper cost",
+    "useSuffix": true
+  }
+}

@@ -1,0 +1,40 @@
+.frame.svelte-ael19i {
+  width: 421px;
+  height: 614px;
+  overflow: hidden;
+  position: relative;
+  touch-action: none;
+}
+.frame.landscape.svelte-ael19i {
+  width: 614px;
+  height: 421px;
+}
+.image-container.svelte-ael19i {
+  position: absolute;
+  will-change: transform;
+}
+img.svelte-ael19i {
+  display: block;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  -webkit-touch-callout: none;
+}
+.locked.svelte-ael19i {
+  cursor: default !important;
+}
+@keyframes svelte-1jphx1p-gradient {
+  0% {
+    background-position: 100% 50%;
+  }
+  to {
+    background-position: 0% 50%;
+  }
+}
+.animate-gradient {
+  animation: svelte-1jphx1p-gradient 4s linear infinite;
+}
+.bg-400 {
+  background-size: 200% 100%;
+}

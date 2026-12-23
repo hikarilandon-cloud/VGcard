@@ -1,0 +1,22 @@
+.stat-item.svelte-g56mwf {
+  display: flex;
+  flex-direction: column;
+  padding: 0.5rem 0;
+}
+.highlight-comment.svelte-g56mwf {
+  animation: svelte-g56mwf-highlight-fade 5s ease-out;
+}
+.highlight-bg.svelte-g56mwf {
+  border-left: 4px solid #ffd700;
+  background-color: #ffd70033 !important;
+  box-shadow: 0 0 8px #ffd7004d;
+}
+@keyframes svelte-g56mwf-highlight-fade {
+  0%,
+  20% {
+    background-color: #ffd7004d;
+  }
+  to {
+    background-color: transparent;
+  }
+}
